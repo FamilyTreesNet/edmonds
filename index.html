@@ -1,45 +1,48 @@
-<HTML>
+<!DOCTYPE html>
+<HTML lang="en-us">
 <HEAD>
-<TITLE>Edmonds Familytrees</TITLE>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<TITLE>Edmonds Family Tree</TITLE>
 <link type="text/css" rel="stylesheet" href="/localsite/css/base.css" id="/localsite/css/base.css" />
 <script type="text/javascript" src="/localsite/js/localsite.js"></script>
 <script type="text/javascript" src="/wiki/js/common.js"></script>
+<style>
+	[data-family-tree] {
+	    display: block;
+	    height: min(720px, 80vh);
+	    margin: 14px 0 24px;
+	    overflow: hidden;
+	    background: #0c140f;
+	    border-radius: 14px;
+	}
+	[data-family-tree]:fullscreen {margin: 0; border-radius: 0;}
+	[data-family-tree] a {display: block; padding: 24px; color: #efd9a0;}
+	.lineage {display: flex; justify-content: space-between; align-items: flex-start; gap: 32px;}
+	.lineage h1 {margin-top: 0;}
+	.lineage aside {flex: 0 0 300px; box-sizing: border-box; margin-top: 12px; padding: 18px 20px; font-size: 14px; background: rgba(128,128,128,0.12); border: 1px solid rgba(128,128,128,0.35); border-radius: 14px;}
+	@media (max-width: 700px) {.lineage {display: block;} .lineage aside {margin-bottom: 28px;}}
+</style>
 </HEAD>
 
 <BODY BGCOLOR="#FFFFFF" text="#333333">
   
-<CENTER>
+<div class="content contentpadding">
 
-<TABLE width=550><TR>
-      <TD height="34"> <FONT SIZE=2 FACE="verdana,arial,helvetica"> <FONT size=3><B>Edmonds 
-        Familytrees</B></FONT><br>
-</font></TD></TR></TABLE>
+<h1 style="margin-bottom:0px; padding-right:90px">Edmonds Family Tree</h1>
 
-<TABLE width=550><TR>
-      <TD width=164 valign="top" height="510"> A starting point to Edmonds genealogy 
-        sites on the Internet.<br>
-        <br>
+<!-- The interactive tree from /tree/ (see tree/AGENTS.md, "Embedding"), opening on Elizabeth (Lizzie) Edmonds (b. 1826).
+     The link shows if the tree can't be loaded. -->
+<div data-family-tree="ged=edmonds/jimmy&amp;person=I910000000001"><a href="/tree/#ged=edmonds/jimmy&amp;person=I910000000001">Open the family tree</a></div>
+<script type="module" src="/tree/js/embed.js"></script>
 
-<font size=2>
-
-<B>Jimmy Edmonds</B><br>
-(Anderson, SC)<br>
-<A HREF="mailto:jimmy@dreamtv.net">jimmy@dreamtv.net</A><br>
-        Descendant of Warrior Swift Edmonds.<br><br>
-
-<B>Jimmy Edmonds</B><br>
-(Myrtle Beach, SC)<br>
-<A HREF="mailto:jimmyedmonds@hotmail.com">jimmyedmonds@hotmail.com</A><br>
-		
-Jimmy Edmonds in Myrtle Beach, SC has collected a lot of research 
-on the entire branch of James Thomas Edmonds.<br><br>
-        &nbsp;</font></TD>
-      <TD width=27 height="510">&nbsp;</TD>
-
-
-      <TD valign="top" height="510" width="343"> <B>Our Great-Great Grandmother:</B><br>
-        <FONT SIZE=2 FACE="verdana,arial,helvetica">Elizabeth (Lizzie) Edmonds 
-        (b. 1826)<br>
+<div class="lineage">
+<div>
+<B>Our Great-Great Grandmother</B>
+<h1>Elizabeth (Lizzie) Edmonds</h1>
+b. 1826<br>
+<br>
+<B>Children born 1846 to 1851</B><br>
         <OL>
           <LI><A HREF="https://www.findagrave.com/memorial/122313355/james-thomas-edmonds"> 
             James Thomas Edmonds</A><br>
@@ -53,7 +56,7 @@ on the entire branch of James Thomas Edmonds.<br><br>
               <LI>James 
                 T. Edmonds<br>
               <LI>Columbus Edmonds<br>
-              <LI><A HREF="warrior.html">Warrior Swift Edmonds</A><br>
+              <LI><A HREF="#warrior">Warrior Swift Edmonds</A><br>
               <LI>Carson Edmonds<br>
               <LI>Bashaba Edmonds<br>
             </OL>
@@ -63,8 +66,32 @@ on the entire branch of James Thomas Edmonds.<br><br>
           <LI>Samuel Edmonds<br>
           <LI>Nelson Edmonds (Rev. D.N. Edmonds)<br>
         </OL>
-        </FONT>
+</div>
 
-</TD></TR></TABLE>
+<aside>
+<B>Jimmy Edmonds</B> - <a class="in-tree" href="#ged=edmonds/jimmy&amp;person=I312327624992&amp;view=tree&amp;details=open" title="View in the tree">view</a><br>
+(Anderson, SC)<br>
+Descendant of Warrior Swift Edmonds.<br><br>
 
-</center></BODY></HTML>
+<B>Jimmy Edmonds</B> - <a class="in-tree" href="#ged=edmonds/jimmy&amp;person=I910000000037&amp;view=tree&amp;details=open" title="View in the tree">view</a><br>
+(Myrtle Beach, SC)<br>
+<!-- Loren wrote Dec 26, 2026 -->
+Jimmy has documented the entire branch of James Thomas Edmonds.
+</aside>
+</div>
+
+<script>
+	// The tree follows the address, and this brings it into view.
+	document.querySelectorAll(".in-tree").forEach(function(a) {
+		a.addEventListener("click", function() { document.querySelector("[data-family-tree]").scrollIntoView({behavior: "smooth", block: "center"}); });
+	});
+</script>
+
+<!-- Warrior Swift Edmonds and his descendants, from README.md -->
+<div id="warrior"><div id="readmeDiv"></div></div>
+<script>
+	loadMarkdown("README.md", "readmeDiv", "_parent");
+</script>
+
+</div>
+</BODY></HTML>
